@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — Review Intelligence</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🛍</div>
+      <div class="logo-title">Review Intel</div>
+      <div class="logo-sub">Customer Portal</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Browse</div>
+      <button class="nav-item active" data-section="products" onclick="showUserSection('products')">
+        <span class="nav-icon">📦</span> Products
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="panel-badge">
+        <span>👤</span>
+        <span id="user-greeting">User Panel</span>
+      </div>
+      <a href="/logout" class="btn btn-danger w-full mt-8" style="justify-content:center">
+        <span>🚪</span> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">Browse Products</div>
+      <div class="topbar-actions">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input class="form-control" id="user-search" type="text"
+                 placeholder="Search products…" oninput="filterUserProducts()">
+        </div>
+      </div>
+    </div>
+
+    <section class="section active" id="usec-products">
+      <div class="section-header">
+        <div>
+          <div class="section-title">All Products</div>
+          <div class="section-subtitle">Browse and share your feedback</div>
+        </div>
+        <div id="user-product-count" class="text-sm text-muted"></div>
+      </div>
+      <div class="products-grid" id="user-products-grid">
+        <div style="color:var(--text-muted);padding:40px;text-align:center;grid-column:1/-1">
+          <span class="loader"></span> Loading products…
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Write Review Modal -->
+<div class="modal-overlay" id="review-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Write a Review</div>
+      <button class="modal-close" onclick="closeModal('review-modal')">✕</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;
+      padding:12px 14px;background:var(--bg-input);border-radius:var(--radius-sm);border:1px solid var(--border)">
+      <div style="font-size:28px" id="modal-product-emoji">📦</div>
+      <div>
+        <div style="font-weight:500" id="modal-product-name">Product</div>
+        <div class="text-sm text-muted">Share your experience</div>
+      </div>
+    </div>
+    <input type="hidden" id="review-product-id">
+
+    <!-- Edit mode notice -->
+    <div id="review-modal-mode" style="display:none;margin-bottom:14px;padding:10px 14px;
+      background:rgba(91,124,250,0.1);border:1px solid rgba(91,124,250,0.25);
+      border-radius:var(--radius-sm);font-size:13px;color:var(--accent-light)"></div>
+
+    <div class="form-group">
+      <label class="form-label">Your Rating *</label>
+      <div class="rating-input" id="rating-stars">
+        <span class="r-star">★</span><span class="r-star">★</span>
+        <span class="r-star">★</span><span class="r-star">★</span><span class="r-star">★</span>
+      </div>
+      <input type="hidden" id="review-rating" value="0">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Review Text *</label>
+      <textarea class="form-control" id="review-text" rows="4"
+        placeholder="Tell us about your experience…"></textarea>
+    </div>
+    <div style="display:none" id="review-result-block">
+      <hr class="divider">
+      <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;
+        border-radius:var(--radius-sm);border:1px solid var(--border)" id="sentiment-result-box">
+        <div style="font-size:24px" id="result-emoji">🤔</div>
+        <div>
+          <div style="font-size:13px;font-weight:600" id="result-sentiment">Analyzing…</div>
+          <div style="font-size:12px;color:var(--text-muted)" id="result-confidence"></div>
+        </div>
+      </div>
+    </div>
+    <div class="flex gap-8" style="justify-content:flex-end;margin-top:20px">
+      <button class="btn btn-outline" onclick="closeModal('review-modal')">Cancel</button>
+      <button class="btn btn-primary" id="submit-review-btn" onclick="submitReview()">
+        <span>📤</span> Submit Review
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- View Reviews Modal -->
+<div class="modal-overlay" id="view-reviews-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="vr-product-name">Reviews</div>
+      <button class="modal-close" onclick="closeModal('view-reviews-modal')">✕</button>
+    </div>
+    <div style="max-height:420px;overflow-y:auto" id="vr-reviews-list"></div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+
+<script src="/static/js/common.js"></script>
+<script src="/static/js/user.js"></script>
+</body>
+</html>   

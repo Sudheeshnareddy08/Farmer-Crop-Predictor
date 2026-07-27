@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — Review Intelligence</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body class="auth-body">
+  <div class="auth-wrap">
+
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-icon">🚀</div>
+        <h1>Create Account</h1>
+        <p>Join to share your product reviews</p>
+      </div>
+
+      <div class="error-msg" id="signup-error" style="display:none"></div>
+
+      <form id="signup-form" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input class="form-control" id="s-username" type="text" placeholder="Choose a username" required autofocus>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-control" id="s-email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-with-toggle">
+            <input class="form-control" id="s-password" type="password" placeholder="Min. 6 characters" required>
+            <button type="button" class="toggle-btn" onclick="togglePassword('s-password', this)">👁</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm Password</label>
+          <div class="input-with-toggle">
+            <input class="form-control" id="s-confirm" type="password" placeholder="Repeat your password" required>
+            <button type="button" class="toggle-btn" onclick="togglePassword('s-confirm', this)">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-full btn-lg" id="signup-btn" style="justify-content:center;margin-top:8px">
+          🚀 Create Account
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>or</span></div>
+
+      <div class="auth-footer">
+        Already have an account? <a href="/login">Sign in →</a>
+      </div>
+    </div>
+
+    <div class="auth-bottom-link">
+      Admin? <a href="/admin/login">Go to Admin Panel →</a>
+    </div>
+  </div>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/auth.js"></script>
+</body>
+</html>

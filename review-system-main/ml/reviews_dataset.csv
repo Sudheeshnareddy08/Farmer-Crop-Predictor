@@ -1,0 +1,51 @@
+review_text,sentiment
+"This product is amazing",Positive
+"Very bad quality",Negative
+"Excellent and useful",Positive
+"Poor performance",Negative
+"Good value for money",Positive
+"Worst product ever",Negative
+"Very nice and helpful",Positive
+"Not satisfied",Negative
+"Great product",Positive
+"Completely useless",Negative
+"Highly recommend this",Positive
+"Terrible experience",Negative
+"Works perfectly fine",Positive
+"Broke after one day",Negative
+"Superb quality and finish",Positive
+"Disappointed with purchase",Negative
+"Outstanding product",Positive
+"Waste of money",Negative
+"Love this product",Positive
+"Does not work at all",Negative
+"Fantastic value",Positive
+"Very poor quality",Negative
+"Exceeded expectations",Positive
+"Not worth the price",Negative
+"Perfect for daily use",Positive
+"Returned immediately",Negative
+"Best purchase ever",Positive
+"Horrible product",Negative
+"Smooth and efficient",Positive
+"Defective item received",Negative
+"Really impressed",Positive
+"Never buying again",Negative
+"Works as described",Positive
+"Complete waste",Negative
+"Absolutely brilliant",Positive
+"Fell apart quickly",Negative
+"Five stars easily",Positive
+"Total disappointment",Negative
+"Reliable and durable",Positive
+"Cheap and flimsy",Negative
+"So happy with this",Positive
+"Awful packaging",Negative
+"Wonderful product",Positive
+"Does not match description",Negative
+"High quality material",Positive
+"Very fragile",Negative
+"Sturdy and well built",Positive
+"Arrived damaged",Negative
+"Great for the price",Positive
+"Stopped working fast",Negative
